@@ -1,1 +1,1072 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Emergências | Enchentes, Incêndios e Tempestades</title>
+  <meta name="description" content="Guia completo e prático: o que fazer (e o que não fazer) em enchentes, incêndios e tempestades. Telefones, kit, plano familiar, FAQ, ética no uso de IA e fontes confiáveis.">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="author" content="Projeto Educativo">
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --primary-light: #1976d2;
+      --primary-dark: #002171;
+      --accent: #ff6f00;
+      --success: #2e7d32;
+      --danger: #c62828;
+      --purple: #6a1b9a;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #0d1b2a;
+      --text-secondary: #455a64;
+      --border: #e3f2fd;
+      --radius: 20px;
+      --shadow: 0 8px 32px rgba(13, 71, 161, 0.07);
+      --shadow-hover: 0 18px 50px rgba(13, 71, 161, 0.13);
+    }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--primary-light);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      z-index: 9999;
+      text-decoration: none;
+      font-weight: 600;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .top-bar {
+      background: var(--primary-dark);
+      color: #90caf9;
+      font-size: 0.88rem;
+      padding: 0.65rem 1rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      font-weight: 500;
+    }
+    .top-bar .pulse {
+      width: 9px; height: 9px;
+      background: #ef5350;
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.45); }
+    }
+
+    header {
+      background: linear-gradient(145deg, #0d47a1 0%, #1565c0 42%, #0288d1 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 12% 90%, rgba(255,255,255,0.11) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 8%, rgba(255,255,255,0.08) 0%, transparent 42%);
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.4rem 1.5rem 3.1rem;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .logo svg {
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,0.32));
+    }
+    .logo-text { text-align: left; }
+    .logo-text h1 {
+      font-size: clamp(1.9rem, 5.2vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+      letter-spacing: -0.7px;
+      color: white;
+      line-height: 1.12;
+    }
+    .logo-subtitle {
+      font-size: 1.08rem;
+      opacity: 0.92;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      margin: 0;
+    }
+    .header-inner .subtitle {
+      font-size: 1.13rem;
+      opacity: 0.94;
+      max-width: 640px;
+      margin: 0 auto 2.1rem;
+      line-height: 1.6;
+    }
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .badge:hover {
+      background: rgba(255,255,255,0.28);
+      transform: translateY(-2px);
+    }
+
+    nav {
+      background: var(--card);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    nav a {
+      display: block;
+      padding: 1.05rem 0.95rem;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+    nav a:hover {
+      background: rgba(25, 118, 210, 0.09);
+      border-bottom-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.8rem 1.2rem 5rem;
+    }
+
+    .resumo {
+      background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.6rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #90caf9;
+      box-shadow: var(--shadow);
+    }
+    .resumo h2 {
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+    .resumo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.9rem;
+    }
+    .resumo-item {
+      background: rgba(255,255,255,0.75);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.4;
+    }
+    .resumo-item span { font-size: 1.3rem; flex-shrink: 0; }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.8rem;
+    }
+    .intro-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.28s, box-shadow 0.28s;
+      border: 1px solid transparent;
+    }
+    .intro-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border);
+    }
+    .intro-card .icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+    .intro-card h3 {
+      color: var(--text);
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+    }
+    .intro-card p {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2.3rem 2.2rem 2.5rem;
+      margin-bottom: 2.1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s, box-shadow 0.28s;
+      scroll-margin-top: 100px;
+      border: 1px solid transparent;
+    }
+    section:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 3px solid var(--border);
+    }
+    .section-icon {
+      width: 58px; height: 58px;
+      background: linear-gradient(145deg, #e3f2fd, #bbdefb);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(25,118,210,0.16);
+    }
+    section h2 {
+      color: var(--text);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .section-illustration {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 1.9rem;
+      display: block;
+      border-radius: 16px;
+      background: #f8fafc;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    h3 {
+      color: var(--primary-light);
+      font-size: 1.15rem;
+      margin: 1.7rem 0 0.8rem;
+      font-weight: 700;
+    }
+    ul { padding-left: 1.35rem; }
+    li { margin-bottom: 0.6rem; line-height: 1.65; }
+
+    /* NÃO FAÇA */
+    .nao-faca {
+      background: #fce4ec;
+      border: 1px solid #ef9a9a;
+      border-radius: 14px;
+      padding: 1.3rem 1.4rem;
+      margin-top: 1.5rem;
+    }
+    .nao-faca h4 {
+      color: var(--danger);
+      font-size: 1.05rem;
+      margin-bottom: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nao-faca ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .nao-faca li {
+      margin-bottom: 0.45rem;
+      color: #5d1a1a;
+      font-size: 0.95rem;
+    }
+
+    .alerta {
+      background: #fff8e1;
+      border-left: 5px solid var(--accent);
+      padding: 1.25rem 1.45rem;
+      border-radius: 0 14px 14px 0;
+      margin: 1.5rem 0 0;
+      font-size: 0.97rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      line-height: 1.55;
+    }
+    .alerta.danger {
+      background: #fce4ec;
+      border-left-color: var(--danger);
+    }
+    .alerta .alerta-icon {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .kit-box {
+      background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+      border-radius: 16px;
+      padding: 1.7rem 1.5rem;
+      margin: 1.8rem 0 0.5rem;
+      border: 1px solid #a5d6a7;
+    }
+    .kit-box h3 {
+      color: var(--success);
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+    }
+    .kit-item {
+      background: rgba(255,255,255,0.75);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1b5e20;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+    .checklist li {
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+    .checklist input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2rem;
+      accent-color: var(--success);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist label {
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .plano-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.4rem;
+    }
+    .plano-card {
+      background: #f5f9ff;
+      border-radius: 14px;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+    }
+    .plano-card h4 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    .plano-card p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .telefone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .card-tel {
+      background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: transform 0.22s, box-shadow 0.22s;
+      border: 1px solid #a5d6a7;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card-tel:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(46, 125, 50, 0.28);
+    }
+    .card-tel span {
+      display: block;
+      font-size: 0.84rem;
+      color: #2e7d32;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .card-tel strong {
+      font-size: 1.95rem;
+      color: var(--success);
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    #etica {
+      background: linear-gradient(145deg, #f3e5f5 0%, #ede7f6 100%);
+      border-left: 6px solid var(--purple);
+    }
+    #etica .section-header { border-bottom-color: #ce93d8; }
+    #etica .section-icon { background: linear-gradient(145deg, #e1bee7, #ce93d8); }
+    #etica h2 { color: var(--purple); }
+
+    .fontes a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #90caf9;
+      transition: all 0.2s;
+    }
+    .fontes a:hover {
+      color: var(--primary);
+      border-bottom-style: solid;
+    }
+    .lista-check { list-style: none; padding-left: 0; }
+    .lista-check li {
+      position: relative;
+      padding-left: 1.9rem;
+      margin-bottom: 0.65rem;
+    }
+    .lista-check li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .dicas-rapidas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .dica-card {
+      background: #f5f9ff;
+      border-radius: 14px;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .dica-card .num {
+      display: inline-flex;
+      width: 34px; height: 34px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+    .dica-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+      overflow: hidden;
+    }
+    .faq-item details {
+      padding: 0;
+    }
+    .faq-item summary {
+      padding: 1rem 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: #f8fafc;
+      transition: background 0.2s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--primary);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    .faq-item details[open] summary::after { content: "−"; }
+    .faq-item summary:hover { background: #e3f2fd; }
+    .faq-item .faq-body {
+      padding: 0 1.2rem 1.1rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      background: #0d1b2a;
+      color: #90a4ae;
+      text-align: center;
+      padding: 3.3rem 1.5rem 2.9rem;
+    }
+    footer .destaque {
+      color: #64b5f6;
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin-bottom: 0.55rem;
+    }
+    footer p { margin-bottom: 0.45rem; font-size: 0.95rem; }
+    footer .copy { margin-top: 1.6rem; font-size: 0.82rem; opacity: 0.7; }
+
+    @media print {
+      .top-bar, nav, .skip-link { display: none; }
+      section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+      body { background: white; }
+    }
+
+    @media (max-width: 768px) {
+      nav a { padding: 0.85rem 0.7rem; font-size: 0.82rem; }
+      .header-inner { padding: 2.5rem 1.2rem 2.3rem; }
+      section { padding: 1.7rem 1.4rem; }
+      .telefone-grid { grid-template-columns: repeat(2, 1fr); }
+      .intro-grid { grid-template-columns: 1fr; }
+      .logo { flex-direction: column; gap: 0.95rem; }
+      .logo-text { text-align: center; }
+      .kit-grid { grid-template-columns: 1fr 1fr; }
+      .resumo-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 400px) {
+      .card-tel strong { font-size: 1.65rem; }
+      .kit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="top-bar">
+    <span class="pulse"></span>
+    Em caso de emergência real, ligue imediatamente para os números oficiais
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="92" height="102" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Guia de Emergências">
+          <path d="M50 4 L92 20 V56 C92 82 50 106 50 106 C50 106 8 82 8 56 V20 L50 4Z" fill="#0d47a1"/>
+          <path d="M50 4 L50 106 C50 106 8 82 8 56 V20 L50 4Z" fill="#1565c0"/>
+          <path d="M16 46 Q28 39 40 46 Q52 53 64 46" stroke="white" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+          <path d="M16 57 Q28 50 40 57 Q52 64 64 57" stroke="white" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+          <path d="M46 60 L39 78 L49 78 L42 97 L64 68 L52 68 L58 60 Z" fill="white"/>
+          <path d="M72 35 C72 35 64 48 72 57 C80 48 72 35 72 35 Z" fill="white"/>
+          <path d="M72 40 C72 40 68 48 72 53 C76 48 72 40 72 40 Z" fill="#0d47a1"/>
+        </svg>
+        <div class="logo-text">
+          <h1>Guia de Emergências</h1>
+          <p class="logo-subtitle">Prevenção e Segurança</p>
+        </div>
+      </div>
+      <p class="subtitle">Orientações práticas para enchentes, incêndios e tempestades + telefones, kit, plano familiar, FAQ, ética no uso de IA e fontes confiáveis.</p>
+      <div class="header-badges">
+        <span class="badge">🌊 Enchentes</span>
+        <span class="badge">🔥 Incêndios</span>
+        <span class="badge">⛈️ Tempestades</span>
+        <span class="badge">🎒 Kit</span>
+        <span class="badge">📞 Telefones</span>
+        <span class="badge">❓ FAQ</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#resumo">Resumo</a></li>
+      <li><a href="#enchentes">Enchentes</a></li>
+      <li><a href="#incendios">Incêndios</a></li>
+      <li><a href="#tempestades">Tempestades</a></li>
+      <li><a href="#kit">Kit</a></li>
+      <li><a href="#plano">Plano</a></li>
+      <li><a href="#telefones">Telefones</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#etica">Ética IA</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#fontes">Fontes</a></li>
+    </ul>
+  </nav>
+
+  <main id="conteudo">
+
+    <div class="resumo" id="resumo">
+      <h2>⚡ Resumo rápido — o essencial</h2>
+      <div class="resumo-grid">
+        <div class="resumo-item"><span>🌊</span> Enchente: vá para local alto e desligue a energia</div>
+        <div class="resumo-item"><span>🔥</span> Incêndio: saia rápido e ligue 193</div>
+        <div class="resumo-item"><span>⛈️</span> Tempestade: fique longe de janelas e árvores</div>
+        <div class="resumo-item"><span>📞</span> Emergência: 190 · 192 · 193 · 199</div>
+      </div>
+    </div>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <span class="icon">🛡️</span>
+        <h3>Prevenção</h3>
+        <p>Saiba o que fazer antes, durante e depois de cada emergência.</p>
+      </div>
+      <div class="intro-card">
+        <span class="icon">📞</span>
+        <h3>Contatos rápidos</h3>
+        <p>Telefones oficiais de emergência com um clique.</p>
+      </div>
+      <div class="intro-card">
+        <span class="icon">✅</span>
+        <h3>Fontes confiáveis</h3>
+        <p>Aprenda a identificar informações verdadeiras e oficiais.</p>
+      </div>
+    </div>
+
+    <!-- ENCHENTES -->
+    <section id="enchentes">
+      <div class="section-header">
+        <div class="section-icon">🌊</div>
+        <h2>O que fazer em Enchentes</h2>
+      </div>
+      <svg class="section-illustration" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de enchente">
+        <rect width="400" height="200" fill="#e3f2fd" rx="14"/>
+        <rect y="130" width="400" height="70" fill="#64b5f6"/>
+        <path d="M0 130 Q50 120 100 130 T200 130 T300 130 T400 130" fill="#42a5f5"/>
+        <rect x="140" y="70" width="80" height="60" fill="#fff" rx="2"/>
+        <polygon points="130,70 180,40 230,70" fill="#ef5350"/>
+        <rect x="165" y="95" width="20" height="35" fill="#90caf9"/>
+        <circle cx="320" cy="100" r="12" fill="#ffcc80"/>
+        <rect x="312" y="112" width="16" height="25" fill="#1976d2" rx="2"/>
+        <path d="M280 160 Q320 100 380 160" fill="#81c784"/>
+        <ellipse cx="80" cy="40" rx="30" ry="15" fill="#bbdefb"/>
+        <ellipse cx="100" cy="35" rx="25" ry="12" fill="#e3f2fd"/>
+        <ellipse cx="300" cy="30" rx="35" ry="16" fill="#bbdefb"/>
+      </svg>
+      <h3>📋 Antes</h3>
+      <ul>
+        <li>Mantenha documentos importantes em local alto e impermeável.</li>
+        <li>Saiba onde fica o ponto mais alto da sua rua ou bairro.</li>
+        <li>Tenha lanterna, rádio a pilha e kit de primeiros socorros prontos.</li>
+        <li>Não jogue lixo em bueiros e córregos — isso piora as enchentes.</li>
+      </ul>
+      <h3>⚠️ Durante</h3>
+      <ul>
+        <li>Evite circular em áreas alagadas — a correnteza pode arrastar pessoas e carros.</li>
+        <li>Não tente atravessar ruas com água acima do joelho.</li>
+        <li>Desligue a energia elétrica se a água começar a entrar em casa.</li>
+        <li>Procure abrigo em locais elevados e seguros.</li>
+      </ul>
+      <h3>✅ Depois</h3>
+      <ul>
+        <li>Não beba água da torneira sem ferver ou usar água mineral.</li>
+        <li>Limpe e desinfete a casa somente quando a água baixar completamente.</li>
+        <li>Fique atento aos avisos oficiais da Defesa Civil.</li>
+      </ul>
+      <div class="nao-faca">
+        <h4>🚫 O que NÃO fazer</h4>
+        <ul>
+          <li>Não dirija em ruas alagadas</li>
+          <li>Não toque em fios elétricos caídos na água</li>
+          <li>Não retorne para casa até a autoridade autorizar</li>
+        </ul>
+      </div>
+      <div class="alerta">
+        <span class="alerta-icon">⚠️</span>
+        <div><strong>Atenção:</strong> Nunca entre em contato com a água da enchente se houver risco de choque elétrico ou contaminação.</div>
+      </div>
+    </section>
+
+    <!-- INCÊNDIOS -->
+    <section id="incendios">
+      <div class="section-header">
+        <div class="section-icon">🔥</div>
+        <h2>O que fazer em Incêndios</h2>
+      </div>
+      <svg class="section-illustration" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de incêndio">
+        <rect width="400" height="200" fill="#fff3e0" rx="14"/>
+        <rect x="80" y="80" width="90" height="70" fill="#fff" rx="2"/>
+        <polygon points="70,80 125,45 180,80" fill="#ef6c00"/>
+        <rect x="110" y="110" width="20" height="40" fill="#90caf9"/>
+        <ellipse cx="125" cy="50" rx="20" ry="12" fill="#bdbdbd" opacity="0.7"/>
+        <ellipse cx="145" cy="35" rx="25" ry="14" fill="#9e9e9e" opacity="0.5"/>
+        <path d="M160 90 Q170 60 180 90 Q170 100 160 90" fill="#ff5722"/>
+        <path d="M175 95 Q185 70 195 95 Q185 105 175 95" fill="#ff9800"/>
+        <circle cx="260" cy="110" r="12" fill="#ffcc80"/>
+        <rect x="252" y="122" width="16" height="28" fill="#1976d2" rx="2"/>
+        <path d="M230 140 L250 140 L245 130 M250 140 L245 150" stroke="#2e7d32" stroke-width="3" fill="none"/>
+        <rect x="320" y="130" width="18" height="30" fill="#c62828" rx="3"/>
+        <rect x="324" y="122" width="10" height="10" fill="#424242"/>
+      </svg>
+      <h3>🛡️ Prevenção</h3>
+      <ul>
+        <li>Não queime lixo ou restos de vegetação em dias de vento.</li>
+        <li>Mantenha as áreas ao redor de casas limpas de mato seco.</li>
+        <li>Tenha extintor em casa e saiba usá-lo corretamente.</li>
+      </ul>
+      <h3>🚨 Se o fogo começar</h3>
+      <ul>
+        <li>Ligue imediatamente para o <strong>193</strong> (Bombeiros).</li>
+        <li>Saia do local rapidamente, sem tentar salvar objetos.</li>
+        <li>Se houver fumaça, rasteje próximo ao chão (o ar é mais limpo).</li>
+        <li>Feche portas atrás de você para atrasar a propagação do fogo.</li>
+        <li>Nunca use elevador em caso de incêndio em prédios.</li>
+      </ul>
+      <div class="nao-faca">
+        <h4>🚫 O que NÃO fazer</h4>
+        <ul>
+          <li>Não volte para buscar objetos</li>
+          <li>Não use elevador</li>
+          <li>Não tente apagar incêndio grande sozinho</li>
+        </ul>
+      </div>
+      <div class="alerta danger">
+        <span class="alerta-icon">🚨</span>
+        <div><strong>Importante:</strong> Em áreas de vegetação, o fogo se espalha muito rápido. Não tente apagar sozinho se for grande.</div>
+      </div>
+    </section>
+
+    <!-- TEMPESTADES -->
+    <section id="tempestades">
+      <div class="section-header">
+        <div class="section-icon">⛈️</div>
+        <h2>O que fazer em Tempestades</h2>
+      </div>
+      <svg class="section-illustration" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração de tempestade">
+        <rect width="400" height="200" fill="#e8eaf6" rx="14"/>
+        <rect width="400" height="100" fill="#5c6bc0"/>
+        <ellipse cx="100" cy="50" rx="50" ry="25" fill="#3949ab"/>
+        <ellipse cx="140" cy="40" rx="40" ry="20" fill="#5c6bc0"/>
+        <ellipse cx="280" cy="45" rx="55" ry="28" fill="#3949ab"/>
+        <path d="M200 70 L180 110 L195 110 L175 150 L220 100 L200 100 L215 70 Z" fill="#ffeb3b"/>
+        <rect x="80" y="120" width="70" height="50" fill="#fff" rx="2"/>
+        <polygon points="70,120 115,90 160,120" fill="#455a64"/>
+        <rect x="100" y="140" width="15" height="30" fill="#90caf9"/>
+        <circle cx="115" cy="145" r="8" fill="#ffcc80"/>
+        <rect x="300" y="130" width="10" height="40" fill="#5d4037"/>
+        <circle cx="305" cy="120" r="25" fill="#388e3c"/>
+        <rect y="170" width="400" height="30" fill="#81c784"/>
+      </svg>
+      <h3>⚡ Antes e durante</h3>
+      <ul>
+        <li>Fique longe de árvores, postes e estruturas metálicas.</li>
+        <li>Evite usar telefone fixo e aparelhos elétricos.</li>
+        <li>Não tome banho durante a tempestade (risco de raio pela tubulação).</li>
+        <li>Se estiver em área aberta, agache-se com os pés juntos e cabeça baixa.</li>
+        <li>Dentro de casa, fique longe de janelas.</li>
+      </ul>
+      <h3>🔍 Depois</h3>
+      <ul>
+        <li>Verifique se há fios elétricos caídos — não se aproxime.</li>
+        <li>Reporte árvores caídas e danos à prefeitura ou Defesa Civil.</li>
+      </ul>
+      <div class="nao-faca">
+        <h4>🚫 O que NÃO fazer</h4>
+        <ul>
+          <li>Não fique sob árvores ou postes</li>
+          <li>Não use telefone fixo ou chuveiro</li>
+          <li>Não se aproxime de fios caídos</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KIT -->
+    <section id="kit">
+      <div class="section-header">
+        <div class="section-icon">🎒</div>
+        <h2>Kit de Emergência</h2>
+      </div>
+      <p>Monte um kit e deixe em local de fácil acesso. Revise a cada 6 meses.</p>
+      <div class="kit-box">
+        <h3>📦 Itens essenciais</h3>
+        <div class="kit-grid">
+          <div class="kit-item">🔦 Lanterna + pilhas</div>
+          <div class="kit-item">📻 Rádio a pilha</div>
+          <div class="kit-item">🩹 Kit primeiros socorros</div>
+          <div class="kit-item">💧 Água potável</div>
+          <div class="kit-item">🥫 Alimentos não perecíveis</div>
+          <div class="kit-item">📄 Documentos (cópias)</div>
+          <div class="kit-item">🔋 Power bank carregado</div>
+          <div class="kit-item">🧴 Álcool e máscaras</div>
+          <div class="kit-item">👕 Roupas extras</div>
+          <div class="kit-item">💊 Medicamentos contínuos</div>
+          <div class="kit-item">💰 Dinheiro em espécie</div>
+          <div class="kit-item">🔑 Chaves extras</div>
+        </div>
+      </div>
+      <div class="dicas-rapidas">
+        <div class="dica-card">
+          <div class="num">1</div>
+          <p>Guarde o kit em mochila leve e impermeável</p>
+        </div>
+        <div class="dica-card">
+          <div class="num">2</div>
+          <p>Coloque em local alto e de fácil acesso</p>
+        </div>
+        <div class="dica-card">
+          <div class="num">3</div>
+          <p>Inclua lista de contatos de emergência</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANO -->
+    <section id="plano">
+      <div class="section-header">
+        <div class="section-icon">👨‍👩‍👧‍👦</div>
+        <h2>Plano Familiar de Emergência</h2>
+      </div>
+      <p>Defina com a família o que cada um deve fazer em uma emergência. Pratique periodicamente.</p>
+      <div class="plano-grid">
+        <div class="plano-card">
+          <h4>1. Ponto de encontro</h4>
+          <p>Escolha um local seguro fora de casa (vizinho, praça, escola) caso precisem se separar.</p>
+        </div>
+        <div class="plano-card">
+          <h4>2. Contatos de emergência</h4>
+          <p>Anote números e endereços. Inclua um familiar que more em outra cidade.</p>
+        </div>
+        <div class="plano-card">
+          <h4>3. Rotas de saída</h4>
+          <p>Identifique pelo menos duas saídas da casa e da rua. Evite elevadores.</p>
+        </div>
+        <div class="plano-card">
+          <h4>4. Responsabilidades</h4>
+          <p>Defina quem ajuda crianças, idosos ou pets e quem leva o kit de emergência.</p>
+        </div>
+      </div>
+      <h3>✅ Checklist do plano</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Todos da casa conhecem o ponto de encontro</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Números de emergência estão salvos nos celulares</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Kit de emergência está montado e acessível</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Documentos importantes estão em local seguro</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Já praticamos a saída de emergência pelo menos uma vez</label></li>
+      </ul>
+    </section>
+
+    <!-- TELEFONES -->
+    <section id="telefones">
+      <div class="section-header">
+        <div class="section-icon">📞</div>
+        <h2>Telefones de Emergência</h2>
+      </div>
+      <p>Memorize ou salve estes números. Clique no card para ligar (funciona no celular):</p>
+      <div class="telefone-grid">
+        <a href="tel:190" class="card-tel"><span>Polícia Militar</span><strong>190</strong></a>
+        <a href="tel:192" class="card-tel"><span>SAMU</span><strong>192</strong></a>
+        <a href="tel:193" class="card-tel"><span>Bombeiros</span><strong>193</strong></a>
+        <a href="tel:199" class="card-tel"><span>Defesa Civil</span><strong>199</strong></a>
+        <a href="tel:197" class="card-tel"><span>Polícia Civil</span><strong>197</strong></a>
+        <a href="tel:181" class="card-tel"><span>Disque Denúncia</span><strong>181</strong></a>
+      </div>
+      <p style="margin-top: 1.6rem; font-size: 0.95rem;">
+        Em muitas cidades também existe o aplicativo oficial da <strong>Defesa Civil</strong> ou o número local da prefeitura.
+      </p>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="section-header">
+        <div class="section-icon">🏛️</div>
+        <h2>Informações sobre Serviços Públicos</h2>
+      </div>
+      <ul>
+        <li><strong>Defesa Civil Municipal/Estadual</strong> — responsável por alertas, abrigos temporários e coordenação em desastres.</li>
+        <li><strong>Corpo de Bombeiros</strong> — combate a incêndios, resgates e primeiros socorros.</li>
+        <li><strong>SAMU 192</strong> — atendimento médico de urgência pré-hospitalar.</li>
+        <li><strong>Prefeitura</strong> — limpeza urbana, coleta de entulho, recuperação de vias e assistência social após desastres.</li>
+        <li><strong>Companhias de energia e água</strong> — desligamento e religamento de serviços, informações sobre falta de água ou luz.</li>
+        <li><strong>Canais oficiais do governo</strong> — sempre priorize sites e redes sociais verificadas (.gov.br).</li>
+      </ul>
+      <div class="alerta">
+        <span class="alerta-icon">ℹ️</span>
+        <div>Em situações de emergência, priorize sempre os canais oficiais e evite compartilhar boatos.</div>
+      </div>
+    </section>
+
+    <!-- ÉTICA IA -->
+    <section id="etica">
+      <div class="section-header">
+        <div class="section-icon">🤖</div>
+        <h2>Ética no Uso de Inteligência Artificial</h2>
+      </div>
+      <p>A IA pode ajudar em situações de emergência (alertas, mapas, tradução), mas seu uso deve ser responsável:</p>
+      <ul>
+        <li><strong>Não invente informações</strong> — nunca publique orientações de emergência geradas por IA sem verificar em fontes oficiais.</li>
+        <li><strong>Evite pânico</strong> — não compartilhe imagens ou textos gerados por IA que simulem desastres reais.</li>
+        <li><strong>Privacidade</strong> — não envie dados pessoais sensíveis (localização exata, documentos) para ferramentas de IA públicas.</li>
+        <li><strong>Transparência</strong> — ao usar conteúdo gerado por IA, informe que foi criado com ajuda de inteligência artificial.</li>
+        <li><strong>Responsabilidade</strong> — a decisão final sobre ações de segurança deve ser humana e baseada em fontes confiáveis.</li>
+      </ul>
+      <div class="alerta danger">
+        <span class="alerta-icon">🚨</span>
+        <div><strong>Lembrete:</strong> Em emergências reais, confie primeiro nos órgãos oficiais (Defesa Civil, Bombeiros, SAMU), não em respostas de chatbots.</div>
+      </div>
+    </section>
+
+    <!-- FAQ (NOVO) -->
+    <section id="faq">
+      <div class="section-header">
+        <div class="section-icon">❓</div>
+        <h2>Perguntas Frequentes</h2>
+      </div>
+
+      <div class="faq-item">
+        <details>
+          <summary>Quando devo evacuar a casa?</summary>
+          <div class="faq-body">Quando houver ordem da Defesa Civil, risco iminente de desabamento, água subindo rapidamente ou fogo se aproximando. Não espere a situação piorar.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Posso beber água da torneira após uma enchente?</summary>
+          <div class="faq-body">Não, até que a companhia de água confirme que está segura. Prefira água mineral ou ferva a água por pelo menos 1 minuto.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>O que fazer se houver fios elétricos caídos?</summary>
+          <div class="faq-body">Mantenha distância, não toque e avise a companhia de energia e a Defesa Civil. Considere a área perigosa.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Como saber se uma informação é oficial?</summary>
+          <div class="faq-body">Verifique se o site termina em .gov.br, se há data e órgão responsável, e se a mesma informação aparece em outros canais oficiais. Evite mensagens de WhatsApp sem fonte.</div>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>Posso confiar em orientações de inteligência artificial?</summary>
+          <div class="faq-body">A IA pode ajudar com informações gerais, mas em emergência real priorize sempre Defesa Civil, Bombeiros e SAMU. Confirme tudo em fontes oficiais.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FONTES -->
+    <section id="fontes" class="fontes">
+      <div class="section-header">
+        <div class="section-icon">✅</div>
+        <h2>Exemplos de Fontes Confiáveis</h2>
+      </div>
+      <h3>Órgãos oficiais</h3>
+      <ul>
+        <li><a href="https://www.gov.br/mdr/pt-br" target="_blank" rel="noopener">Ministério da Integração e do Desenvolvimento Regional / Defesa Civil Nacional</a></li>
+        <li><a href="https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil" target="_blank" rel="noopener">Proteção e Defesa Civil (governo federal)</a></li>
+        <li>Sites e redes sociais oficiais da Prefeitura e do Governo do seu Estado</li>
+        <li>Corpo de Bombeiros Militar do seu estado</li>
+      </ul>
+      <h3>Outras fontes confiáveis</h3>
+      <ul>
+        <li>Instituto Nacional de Meteorologia (INMET) – alertas de chuva e tempestade</li>
+        <li>Centro Nacional de Monitoramento e Alertas de Desastres Naturais (Cemaden)</li>
+        <li>Agência Nacional de Águas e Saneamento Básico (ANA)</li>
+        <li>Portais de notícias reconhecidos — sempre cruzando informações</li>
+      </ul>
+      <h3>Como identificar uma fonte confiável</h3>
+      <ul class="lista-check">
+        <li>Possui domínio oficial (.gov.br ou .org.br de instituições conhecidas)</li>
+        <li>Apresenta data de publicação e autor/órgão responsável</li>
+        <li>Não usa linguagem alarmista excessiva nem pede dinheiro/pix</li>
+        <li>É citada por outras instituições sérias</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="destaque">Projeto educativo — Uso responsável de informações em situações de emergência</p>
+    <p>Em caso de risco real, ligue imediatamente para os números de emergência</p>
+    <p class="copy">Site desenvolvido para fins educacionais • 2026 • versão completa aprimorada</p>
+  </footer>
+
+</body>
+</html>
